@@ -18,6 +18,7 @@ import json
 import os
 import sys
 from copy import deepcopy
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 RULES_DEFAULT_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "config", "transformation_rules.json")
@@ -208,6 +209,24 @@ def run_windmill(rows: List[Dict[str, Any]], rules_path: Optional[str] = None, s
     return run(rows=rows, rules_path=resolved_rules, source_name=source_name)
 
 
+# Robust JSON file reader to handle BOM / encoding issues ------------------
+def _read_json_file(path: str) -> Any:
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f"Rows file not found: {path}")
+    raw = p.read_bytes()
+    # try common codecs in order; utf-8-sig handles BOM automatically
+    for enc in ("utf-8", "utf-8-sig", "utf-16", "latin-1"):
+        try:
+            text = raw.decode(enc)
+            return json.loads(text)
+        except Exception:
+            continue
+    # final attempt: replace undecodable bytes and parse
+    text = raw.decode("utf-8", errors="replace")
+    return json.loads(text)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Transform CSV rows using mapping rules")
     parser.add_argument("--rows", help="Path to JSON array of rows (fallback if parse_csv not used)")
@@ -216,14 +235,25 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.rows:
-        with open(args.rows, "r", encoding="utf-8") as handle:
-            rows = json.load(handle)
+        try:
+            rows = _read_json_file(args.rows)
+        except Exception as exc:
+            print(f"Failed to read rows file '{args.rows}': {exc}", file=sys.stderr)
+            sys.exit(1)
     else:
         print("--rows is required when running standalone", file=sys.stderr)
         sys.exit(1)
 
+    # expect rows to be a list; if it's a dict containing rows, normalize
+    if isinstance(rows, dict) and "rows" in rows:
+        rows = rows["rows"]
+    if not isinstance(rows, list):
+        print("Input rows must be a JSON array of objects", file=sys.stderr)
+        sys.exit(1)
+
     result = run(rows=rows, rules_path=args.rules, source_name=args.source)
-    print(json.dumps(result["stats"], indent=2))
+    # Print full JSON result for downstream capture
+    print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
 # Cleaner implementations --------------------------------------------------
@@ -275,5 +305,5 @@ CLEANERS = {
 }
 
 
-if __name__ == "__main__":  # pragma: no cover - manual execution entrypoint
+if __name__ == "__main__":  
     main()

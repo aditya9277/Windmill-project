@@ -1,0 +1,210 @@
+[
+  {
+    "row_number": 2,
+    "payload": {
+      "name": "Acme Corp",
+      "primaryContact": {
+        "email": "john.doe@acme.com",
+        "firstName": "John",
+        "lastName": "Doe",
+        "phone": "15550100",
+        "locale": "en-US",
+        "fullName": "John Doe"
+      },
+      "address": {
+        "line1": "123 Business St",
+        "city": "New York",
+        "country": "USA",
+        "postalCode": "10001"
+      },
+      "metadata": {
+        "taxId": "TAX-123456",
+        "companySize": "SMB",
+        "importedVia": "windmill-demo",
+        "sourceFile": "customers_sample.csv"
+      }
+    }
+  },
+  {
+    "row_number": 3,
+    "payload": {
+      "name": "Beta Inc",
+      "primaryContact": {
+        "email": "jane@beta.co",
+        "firstName": "Jane",
+        "lastName": "Smith",
+        "phone": "5550200",
+        "locale": "en-US",
+        "fullName": "Jane Smith"
+      },
+      "address": {
+        "line1": "456 Commerce Ave",
+        "city": "San Francisco",
+        "country": "USA",
+        "postalCode": "94105"
+      },
+      "metadata": {
+        "taxId": "TAX-789012",
+        "companySize": "Mid-Market",
+        "importedVia": "windmill-demo",
+        "sourceFile": "customers_sample.csv"
+      }
+    }
+  },
+  {
+    "row_number": 4,
+    "payload": {
+      "name": "Gamma Ltd",
+      "primaryContact": {
+        "email": "li.wei@gamma.cn",
+        "firstName": "Li",
+        "lastName": "Wei",
+        "phone": "+18621778899",
+        "locale": "en-US",
+        "fullName": "Li Wei"
+      },
+      "address": {
+        "line1": "88 Innovation Rd",
+        "city": "Shanghai",
+        "country": "China",
+        "postalCode": "200120"
+      },
+      "metadata": {
+        "taxId": "CN-445566",
+        "companySize": "500-1000",
+        "importedVia": "windmill-demo",
+        "sourceFile": "customers_sample.csv"
+      }
+    }
+  },
+  {
+    "row_number": 5,
+    "payload": {
+      "name": "Delta Group",
+      "primaryContact": {
+        "email": "carla.santos@delta.br",
+        "firstName": "Carla",
+        "lastName": "Santos",
+        "phone": "+111998765432",
+        "locale": "en-US",
+        "fullName": "Carla Santos"
+      },
+      "address": {
+        "line1": "321 Tech Ave",
+        "city": "Sao Paulo",
+        "country": "Brazil",
+        "postalCode": "04567-000"
+      },
+      "metadata": {
+        "taxId": "BR-220011",
+        "companySize": "Mid-Market",
+        "importedVia": "windmill-demo",
+        "sourceFile": "customers_sample.csv"
+      }
+    }
+  },
+  {
+    "row_number": 6,
+    "payload": {
+      "name": "Echo Partners",
+      "primaryContact": {
+        "email": "info@echo.io",
+        "firstName": "Ash",
+        "lastName": "Patel",
+        "phone": "+1442079460033",
+        "locale": "en-US",
+        "fullName": "Ash Patel"
+      },
+      "address": {
+        "line1": "17 Platform Way",
+        "city": "London",
+        "country": "UK",
+        "postalCode": "SW1A 1AA"
+      },
+      "metadata": {
+        "taxId": "UK-778899",
+        "companySize": "SMB",
+        "importedVia": "windmill-demo",
+        "sourceFile": "customers_sample.csv"
+      }
+    }
+  },
+  {
+    "row_number": 8,
+    "payload": {
+      "name": "Helios Co",
+      "primaryContact": {
+        "email": "mark.taylor@helios.au",
+        "firstName": "Mark",
+        "lastName": "Taylor",
+        "phone": "+161290123456",
+        "locale": "en-US",
+        "fullName": "Mark Taylor"
+      },
+      "address": {
+        "line1": "800 Harbor Rd",
+        "city": "Sydney",
+        "country": "Australia",
+        "postalCode": "2000"
+      },
+      "metadata": {
+        "taxId": "AU-112233",
+        "companySize": "500-1000",
+        "importedVia": "windmill-demo",
+        "sourceFile": "customers_sample.csv"
+      }
+    }
+  },
+  {
+    "row_number": 9,
+    "payload": {
+      "name": "Iota Solutions",
+      "primaryContact": {
+        "email": "support@iota.solutions",
+        "firstName": "Sam",
+        "lastName": "Irving",
+        "phone": "+10012125550456",
+        "locale": "en-US",
+        "fullName": "Sam Irving"
+      },
+      "address": {
+        "line1": "14 Startup Pl",
+        "city": "Boston",
+        "country": "USA",
+        "postalCode": "02108"
+      },
+      "metadata": {
+        "taxId": "US-554433",
+        "companySize": "SMB",
+        "importedVia": "windmill-demo",
+        "sourceFile": "customers_sample.csv"
+      }
+    }
+  },
+  {
+    "row_number": 11,
+    "payload": {
+      "name": "Kappa Holdings",
+      "primaryContact": {
+        "email": "kappa.contact@kap.co",
+        "firstName": "Kai",
+        "lastName": "Nakamura",
+        "phone": "+181312345678",
+        "locale": "en-US",
+        "fullName": "Kai Nakamura"
+      },
+      "address": {
+        "line1": "5 Sakura St",
+        "city": "Tokyo",
+        "country": "Japan",
+        "postalCode": "100-0001"
+      },
+      "metadata": {
+        "taxId": "JP-332211",
+        "companySize": "1000+",
+        "importedVia": "windmill-demo",
+        "sourceFile": "customers_sample.csv"
+      }
+    }
+  }
+]

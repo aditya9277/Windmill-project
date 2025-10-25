@@ -1,0 +1,11 @@
+row_number,status,stage,external_id,messages,warnings
+2,success,transform,1,Created,Phone number too short after normalization
+3,success,transform,2,Created,Phone number too short after normalization
+4,success,transform,3,Created,
+5,success,transform,4,Created,
+6,success,transform,5,Created,
+7,failed,transform,,Email format invalid,Phone number too short after normalization
+8,success,transform,6,Created,
+9,success,transform,7,Created,
+10,failed,transform,,Email is required,
+11,success,transform,8,Created,

@@ -1,0 +1,13 @@
+{
+  "total_rows": 10,
+  "success_count": 8,
+  "warning_count": 0,
+  "failed_count": 2,
+  "parse_error_count": 0,
+  "api_stats": {
+    "sent": 8,
+    "created": 8,
+    "failed": 0,
+    "retried": 0
+  }
+}
