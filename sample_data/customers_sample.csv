@@ -1,0 +1,11 @@
+company_name,contact_email,contact_first_name,contact_last_name,phone_number,address,city,country,postal_code,tax_id,company_size
+Acme Corp,john.doe@acme.com,John,Doe,+1-555-0100,123 Business St,New York,USA,10001,TAX-123456,50-100
+Beta Inc,jane@beta.co,Jane,Smith,555.0200,456 Commerce Ave,San Francisco,USA,94105,TAX-789012,100-500
+Gamma Ltd,li.wei@gamma.cn,Li,Wei,+86-21-778899,88 Innovation Rd,Shanghai,China,200120,CN-445566,500-1000
+Delta Group,carla.santos@delta.br,Carla,Santos,(11) 99876-5432,321 Tech Ave,Sao Paulo,Brazil,04567-000,BR-220011,100-500
+Echo Partners,info@echo.io,Ash,Patel,+44 20 7946 0033,17 Platform Way,London,UK,SW1A 1AA,UK-778899,50-100
+Foxtrot LLC,invalid-email,Mia,Chen,5551234,200 Market St,Seattle,USA,98104,US-998877,10-50
+Helios Co,mark.taylor@helios.au,Mark,Taylor,+61 2 9012 3456,800 Harbor Rd,Sydney,Australia,2000,AU-112233,500-1000
+Iota Solutions,support@iota.solutions,Sam,Irving,001-212-555-0456,14 Startup Pl,Boston,USA,02108,US-554433,50-100
+Juno Ventures,  ,Lena,Meyer,555-444-3333,900 Venture Blvd,Berlin,Germany,10117,DE-665544,100-500
+Kappa Holdings,kappa.contact@kap.co,Kai,Nakamura,+81-3-1234-5678,5 Sakura St,Tokyo,Japan,100-0001,JP-332211,1000+

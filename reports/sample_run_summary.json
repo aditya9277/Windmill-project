@@ -1,0 +1,14 @@
+{
+  "input_file": "customers_sample.csv",
+  "total_rows": 10,
+  "processed_at": "2025-10-26T10:00:00Z",
+  "success_count": 8,
+  "warning_count": 1,
+  "failure_count": 1,
+  "duration_seconds": 14.2,
+  "api_endpoint": "https://mockapi.io/api/v1/customers",
+  "notes": [
+    "Row 6 failed due to invalid email format",
+    "Row 9 processed with warning: Email is required"
+  ]
+}

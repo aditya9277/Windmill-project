@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Default transformation rules for CSV customer onboarding"
+  },
+  "field_map": {
+    "company_name": "name",
+    "contact_email": "primaryContact.email",
+    "contact_first_name": "primaryContact.firstName",
+    "contact_last_name": "primaryContact.lastName",
+    "phone_number": "primaryContact.phone",
+    "address": "address.line1",
+    "city": "address.city",
+    "country": "address.country",
+    "postal_code": "address.postalCode",
+    "tax_id": "metadata.taxId",
+    "company_size": "metadata.companySize"
+  },
+  "defaults": {
+    "metadata.importedVia": "windmill-demo",
+    "primaryContact.locale": "en-US"
+  },
+  "value_rules": {
+    "name": ["trim"],
+    "primaryContact.email": ["trim", "lowercase"],
+    "primaryContact.firstName": ["trim", "titlecase"],
+    "primaryContact.lastName": ["trim", "titlecase"],
+    "primaryContact.phone": ["strip_non_digits", {"prefix_if_missing": {"prefix": "+1", "min_length": 10}}],
+    "address.postalCode": ["trim"],
+    "metadata.companySize": ["trim", {"map_values": {"50-100": "SMB", "100-500": "Mid-Market"}}]
+  },
+  "row_transforms": [
+    {
+      "name": "combine_contact_name",
+      "expression": "customer['primaryContact']['fullName'] = f\"{customer['primaryContact']['firstName']} {customer['primaryContact']['lastName']}\".strip()"
+    }
+  ],
+  "validators": [
+    {
+      "condition": "not row.get('contact_email')",
+      "message": "Email is required",
+      "severity": "error"
+    },
+    {
+      "condition": "row.get('contact_email') and '@' not in row['contact_email']",
+      "message": "Email format invalid",
+      "severity": "error"
+    },
+    {
+      "condition": "customer.get('primaryContact', {}).get('phone') and len(customer['primaryContact']['phone']) < 10",
+      "message": "Phone number too short after normalization",
+      "severity": "warning"
+    }
+  ]
+}

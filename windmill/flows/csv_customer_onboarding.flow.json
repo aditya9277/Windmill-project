@@ -1,0 +1,79 @@
+{
+  "name": "csv_customer_onboarding",
+  "label": "CSV Customer Onboarding",
+  "description": "Parse customer CSV files, transform rows with configurable rules, and push to a mock CRM API with reporting.",
+  "inputs": {
+    "csv_file": {
+      "type": "file",
+      "label": "Customer CSV",
+      "description": "Upload the CSV file to ingest"
+    },
+    "rules_path": {
+      "type": "string",
+      "label": "Transformation rules path",
+      "default": "config/transformation_rules.json"
+    },
+    "mock_api_base_url": {
+      "type": "string",
+      "label": "Mock API base URL",
+      "default": "{{ secrets.MOCK_API_BASE_URL }}"
+    },
+    "api_token": {
+      "type": "string",
+      "label": "API token",
+      "default": "{{ secrets.MOCK_API_TOKEN }}",
+      "optional": true
+    }
+  },
+  "steps": [
+    {
+      "name": "parse_csv",
+      "value": {
+        "kind": "script",
+        "path": "scripts/parse_csv.py",
+        "inputs": {
+          "file_path": "{{ input.csv_file.path }}"
+        }
+      }
+    },
+    {
+      "name": "transform_rows",
+      "value": {
+        "kind": "script",
+        "path": "scripts/transform_customer.py",
+        "inputs": {
+          "rows": "{{ steps.parse_csv.rows }}",
+          "rules_path": "{{ input.rules_path }}",
+          "source_name": "{{ input.csv_file.name }}"
+        }
+      }
+    },
+    {
+      "name": "push_api",
+      "value": {
+        "kind": "script",
+        "path": "scripts/push_customer_api.py",
+        "inputs": {
+          "prepared_rows": "{{ steps.transform_rows.prepared_rows }}",
+          "base_url": "{{ input.mock_api_base_url }}",
+          "api_token": "{{ input.api_token }}"
+        },
+        "condition": "{{ steps.transform_rows.stats.ready + steps.transform_rows.stats.warnings > 0 }}"
+      }
+    },
+    {
+      "name": "generate_report",
+      "value": {
+        "kind": "script",
+        "path": "scripts/generate_report.py",
+        "inputs": {
+          "parse_errors": "{{ steps.parse_csv.errors }}",
+          "transform_row_results": "{{ steps.transform_rows.row_results }}",
+          "api_results": "{{ steps.push_api.api_results if steps.push_api else [] }}",
+          "api_stats": "{{ steps.push_api.stats if steps.push_api else {} }}"
+        }
+      }
+    }
+  ],
+  "result": "{{ steps.generate_report }}"
+}

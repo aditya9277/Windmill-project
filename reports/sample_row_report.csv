@@ -1,0 +1,11 @@
+row_number,status,messages,external_id
+1,success,,cst_001
+2,success,,cst_002
+3,success,,cst_003
+4,success,,cst_004
+5,success,,cst_005
+6,failed,"Email format invalid",-
+7,success,,cst_007
+8,success,,cst_008
+9,warning,"Email is required; row processed with placeholder",cst_009
+10,success,,cst_010
